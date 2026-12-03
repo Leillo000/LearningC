@@ -1,4 +1,6 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
 #include <stdbool.h>
 #include <math.h>
 
@@ -12,8 +14,10 @@ void arrayDelete();
 void arrayEdit();
 void orderedArrayInsert();
 void printFirst30Primes();
+void sortingAShuffle();
 void printOrderedArray();
 void printArray();
+void fillArray();
 const unsigned char percentage = 37;
 const unsigned char a = 160;
 const unsigned char o = 162;
@@ -50,15 +54,16 @@ void menu()
         printf("======================================\n");
         printf("|        SELECCIONE UNA OPCI%cN       |\n", oUpper);
         printf("======================================\x1b[0m\n");
-        printf("\x1b[0;38;2;145;71;255;49m1. Sueldo mayor al promedio 1\n"); // 4.1
-        printf("2. Sueldo mayor al promedio 2\n");                           // 4.2
-        printf("3. Sueldo mayor al promedio 3\n");                           // 4.5
-        printf("4. Insertar elemento de array desordenado\n");               // 4.3
-        printf("5. Borrar elemento de array desordenado\n");                 // 4.4
-        printf("6. Editar un elemento del array desordenado\n");             // 4.5
-        printf("7. Insertar un elemento en un array ordenado\n");            // 4.6
-        printf("8. Insertar un elemento en un array ordenado\n");            // 4.6
-        printf("9. Imprimir primeros 30 n%cmeros primos\n", u);              // 4.6
+        printf("\x1b[0;38;2;145;71;255;49m1. Sueldo mayor al promedio 1\n");  // 4.1
+        printf("2. Sueldo mayor al promedio 2\n");                            // 4.2
+        printf("3. Sueldo mayor al promedio 3\n");                            // 4.5
+        printf("4. Insertar elemento de array desordenado\n");                // 4.3
+        printf("5. Borrar elemento de array desordenado\n");                  // 4.4
+        printf("6. Editar un elemento del array desordenado\n");              // 4.5
+        printf("7. Insertar un elemento en un array ordenado\n");             // 4.6
+        printf("8. Imprimir primeros 30 n%cmeros primos\n", u);               // 4.4
+        printf("9. Ordenar una lista mediante por inserci%cn directa\n", o);  // 4.5
+        printf("10. Ordenar una lista mediante por inserci%cn directa\n", o); // 4.10
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -88,10 +93,10 @@ void menu()
             orderedArrayInsert();
             break;
         case 8:
-            orderedArrayInsert();
+            printFirst30Primes();
             break;
         case 9:
-            printFirst30Primes();
+            sortingAShuffle();
             break;
         default:
             opc = -1;
@@ -748,8 +753,49 @@ void printFirst30Primes()
     }
 }
 
+void sortingAShuffle()
+{
+    const int numbersToSort = 5;
+    srand(time(NULL));
+    int shuffle[numbersToSort];
+    int temp;
+    for (int i = 0; i < numbersToSort; i++)
+    {
+        shuffle[i] = rand() % 50 + 1; // Números entre 1 y 50
+    }
+
+    for (int i = 0; i < numbersToSort; i++)
+    {
+        printf("%d\t", shuffle[i]);
+        if ((i + 1) % 5 == 0)
+            printf("\n");
+    }
+    printf("\n");
+
+    for (int i = 0; i < numbersToSort; i++)
+    {
+        for (int j = i + 1; j < numbersToSort; j++)
+        {
+            if (shuffle[i] > shuffle[j])
+            {
+                temp = shuffle[i];
+                shuffle[i] = shuffle[j];
+                shuffle[j] = temp;
+            }
+        }
+    }
+
+    for (int i = 0; i < numbersToSort; i++)
+    {
+        printf("%d\t", shuffle[i]);
+        if ((i + 1) % 5 == 0)
+            printf("\n");
+    }
+    printf("\n");
+}
+
 void printArray()
-{ // n Es el tamaño del array, para este caso especifico
+{
     for (int i = 0; i < n; i++)
     {
         printf("%d\t", array[i]);
