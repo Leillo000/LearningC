@@ -9,7 +9,10 @@ void wageEmployees2();
 void wageEmployees3();
 void arrayInsert();
 void arrayDelete();
-
+void arrayEdit();
+void orderedArrayInsert();
+void printFirst30Primes();
+void printOrderedArray();
 void printArray();
 const unsigned char percentage = 37;
 const unsigned char a = 160;
@@ -34,6 +37,9 @@ int main()
 int array[100];
 int n = 0;
 
+int orderedArray[100];
+int nOrdered = 0;
+
 void menu()
 {
     int opc = 0;
@@ -49,7 +55,10 @@ void menu()
         printf("3. Sueldo mayor al promedio 3\n");                           // 4.5
         printf("4. Insertar elemento de array desordenado\n");               // 4.3
         printf("5. Borrar elemento de array desordenado\n");                 // 4.4
-
+        printf("6. Editar un elemento del array desordenado\n");             // 4.5
+        printf("7. Insertar un elemento en un array ordenado\n");            // 4.6
+        printf("8. Insertar un elemento en un array ordenado\n");            // 4.6
+        printf("9. Imprimir primeros 30 n%cmeros primos\n", u);              // 4.6
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -71,6 +80,18 @@ void menu()
             break;
         case 5:
             arrayDelete();
+            break;
+        case 6:
+            arrayEdit();
+            break;
+        case 7:
+            orderedArrayInsert();
+            break;
+        case 8:
+            orderedArrayInsert();
+            break;
+        case 9:
+            printFirst30Primes();
             break;
         default:
             opc = -1;
@@ -569,13 +590,10 @@ void arrayInsert()
     int y;
     if (n < 100)
     {
-        printf("======================================\n");
-        printf("Tecle -1 para salir del programa\n");
-        printf("======================================\n");
         printf("Escribe el elemento que quieres insertar: ");
         scanf("%d", &y);
         array[n] = y; // Acceder al array principal
-        n++;             // Lo hago de esta manera porque el libro trata el indice de los arrays contando desde 1
+        n++;          // Lo hago de esta manera porque el libro trata el indice de los arrays contando desde 1
     }
     else
     {
@@ -616,11 +634,136 @@ void arrayDelete()
     printArray();
 }
 
+void arrayEdit()
+{
+    if (n >= 1)
+    {
+        int x; // Elemento a editar
+        bool isFound = false;
+        printf("Escriba el elemento a editar: ");
+        scanf("%d", &x);
+        for (int i = 0; i < n; i++)
+        {
+            if (array[i] == x)
+            {
+                int k; // Elemento por el que se va a editar
+                isFound = true;
+                printf("Escriba el n%cmero por el que se va a editar: ", u);
+                scanf("%d", &k);
+                array[i] = k;
+            }
+            if (isFound)
+                break;
+        }
+        if (!isFound)
+            printf("El elemento %d no se encontr%c en el arreglo\n", x, o);
+    }
+    else
+    {
+        printf("El arreglo est%c vac%co\n", a, i);
+    }
+    printArray();
+}
+
+void orderedArrayInsert()
+{
+    int elementoToInsert;
+    int i = 0;
+    int position;
+    if (nOrdered < 100)
+    {
+        printf("Escribe el elemento que quieres insertar: ");
+        scanf("%d", &elementoToInsert);
+        while (i < nOrdered && orderedArray[i] < elementoToInsert)
+        {
+            i++;
+        }
+        if (orderedArray[i] == elementoToInsert)
+        {
+            printf("El elemento ya existe\n");
+            return;
+        }
+
+        nOrdered++;
+        if ((i + 1) == nOrdered)
+        {
+            orderedArray[nOrdered - 1] = elementoToInsert;
+            printOrderedArray();
+            return;
+        }
+
+        for (int j = nOrdered - 1; j > i; j--)
+        {
+            orderedArray[j] = orderedArray[j - 1];
+        }
+        orderedArray[i] = elementoToInsert;
+    }
+    else
+    {
+        printf("No hay espacio par insertar al elemento\n");
+    }
+    printOrderedArray();
+}
+
+void printFirst30Primes()
+{
+    int primes[30];
+    primes[0] = 2;
+    int temp;
+    bool isPrime;
+    for (int i = 1; i < 30; i++)
+    {
+        isPrime = true;
+        temp = primes[i - 1] + 1;
+        while (true)
+        {
+            isPrime = true;
+            if (temp % 2 == 0)
+                isPrime = false;
+            else
+            {
+                for (int i = 1; i <= temp / 2; i += 2)
+                {
+                    if (temp % i == 0 && i > 1)
+                    {
+                        isPrime = false;
+                        break;
+                    }
+                }
+            }
+            if (isPrime)
+            {
+                primes[i] = temp;
+                break;
+            }
+            temp++;
+        }
+    }
+
+    for (int i = 0; i < 30; i++)
+    {
+        printf("%d\t", primes[i]);
+        if ((i + 1) % 5 == 0)
+            printf("\n");
+    }
+}
+
 void printArray()
 { // n Es el tamaño del array, para este caso especifico
     for (int i = 0; i < n; i++)
     {
         printf("%d\t", array[i]);
+        if ((i + 1) % 5 == 0)
+            printf("\n");
+    }
+    printf("\n");
+}
+
+void printOrderedArray()
+{
+    for (int i = 0; i < nOrdered; i++)
+    {
+        printf("%d\t", orderedArray[i]);
         if ((i + 1) % 5 == 0)
             printf("\n");
     }
