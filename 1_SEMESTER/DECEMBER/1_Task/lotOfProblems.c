@@ -15,11 +15,12 @@ void arrayEdit();
 void orderedArrayInsert();
 void printFirst30Primes();
 void sortingAShuffle();
+void countries();
 void printOrderedArray();
 void printArray();
-void fillArray();
 const unsigned char percentage = 37;
 const unsigned char a = 160;
+const unsigned char e = 161;
 const unsigned char o = 162;
 const unsigned char i = 161;
 const unsigned char u = 163;
@@ -64,6 +65,7 @@ void menu()
         printf("8. Imprimir primeros 30 n%cmeros primos\n", u);               // 4.4
         printf("9. Ordenar una lista mediante por inserci%cn directa\n", o);  // 4.5
         printf("10. Ordenar una lista mediante por inserci%cn directa\n", o); // 4.10
+        printf("11. Ordenar pa%cses alfab%cticamente\n", i, e);               // 4.10
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -97,6 +99,9 @@ void menu()
             break;
         case 9:
             sortingAShuffle();
+            break;
+        case 10:
+            countries();
             break;
         default:
             opc = -1;
@@ -803,6 +808,67 @@ void printArray()
             printf("\n");
     }
     printf("\n");
+}
+
+void countries()
+{
+    int numberOfCountries[3];
+    typedef enum
+    {
+        sudamerica,
+        centroamerica,
+        norteamerica
+    } america;
+
+    printf("Ingresa el n%cmero de pa%cses de Sudam%crica\n", e);
+    scanf("%d", &numberOfCountries[sudamerica]);
+    printf("Ingresa el n%cmero de pa%cses de Centroam%crica\n", e);
+    scanf("%d", &numberOfCountries[centroamerica]);
+    printf("Ingresa el n%cmero de pa%cses de Norteam%crica\n", e);
+    scanf("%d", &numberOfCountries[norteamerica]);
+
+    char sudamericaArray[30][numberOfCountries[sudamerica]];
+    char centroAmericaArray[30][numberOfCountries[centroamerica]];
+    char norteAmericaArray[30][numberOfCountries[norteamerica]];
+
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < numberOfCountries[i]; j++)
+        {
+            printf("\x1b[0;38;2;61;177;53;49m======================================\n");
+            switch (i)
+            {
+            case 0:
+                printf("Ingrese los nombres de los pa%cses de Sudam%crica\n", i, e);
+                break;
+            case 1:
+                printf("Ingrese los nombres de los pa%cses de Centroam%crica\n", i, e);
+                break;
+            case 2:
+                printf("Ingrese los nombres de los pa%cses de Norteam%crica\n", i, e);
+                break;
+            default:
+                break;
+            }
+            printf("======================================\x1b[0m\n");
+
+            printf("Ingrese el nombre del pa%cs no. %d: ", j + 1);
+            switch (i)
+            {
+            case 0:
+
+                break;
+            case 1:
+
+                break;
+            case 2:
+
+                break;
+            default:
+                break;
+            }
+        }
+    }
 }
 
 void printOrderedArray()
