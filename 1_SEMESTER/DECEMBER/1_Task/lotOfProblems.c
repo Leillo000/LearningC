@@ -20,6 +20,7 @@ void printFirst30Primes();
 void sortingAShuffle();
 void countries();
 void cereals();
+void symmetricalMatrix();
 void printOrderedArray();
 void printArray();
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows);
@@ -72,6 +73,7 @@ void menu()
         printf("9. Ordenar una lista mediante por inserci%cn directa\n", o); // 4.5
         printf("10. Cereales\n", i, e);                                      // 4.10
         printf("11. Ordenar pa%cses alfab%cticamente\n", i, e);              // 4.11
+        printf("12. Matriz sim%ctrica\n", e);              // 4.11
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -111,6 +113,9 @@ void menu()
             break;
         case 11:
             countries();
+            break;
+        case 12:
+            symmetricalMatrix();
             break;
         default:
             opc = -1;
@@ -1034,6 +1039,42 @@ void cereals()
     printf("Mejor mes: %s\n", months[bestMonth]);
     printf("======================================\x1b[0m\n");
 
+}
+
+void symmetricalMatrix(){
+    // Es una matriz cuadrada;
+    int n;
+    bool isSymmetric = true;
+    printf("Ingrese el tama%co de la matriz cuadrada: ", ene);
+    scanf("%d", &n);
+    int matrix[n][n];
+    for(int i = 0; i < n; i++){
+        for (int j = 0; j < n; j++){
+            printf("Ingrese el valor de la casilla [%d, %d] : ", i, j);
+            scanf("%d", &matrix[i][j]);
+        }
+    }
+    
+    printf("Matriz resultante: \n");
+
+    for(int i = 0; i < n; i++){
+        for (int j = 0; j < n; j++){
+            printf("%d", matrix[i][j]);
+            printf("\t");
+        }
+        printf("\n");
+    }
+
+    for(int i = 0; i < n; i++){
+        for (int j = 0; j < n; j++){
+            if(matrix[i][j] != matrix[j][i])
+                isSymmetric = false;
+        }
+    }
+    if(isSymmetric)
+        printf("Es sim%ctrica\n", e);
+    else
+        printf("No es sim%ctrica\n", e);
 }
 
 void printOrderedArray()
