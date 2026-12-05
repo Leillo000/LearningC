@@ -21,6 +21,7 @@ void sortingAShuffle();
 void countries();
 void cereals();
 void symmetricalMatrix();
+void reverseMatrix();
 void printOrderedArray();
 void printArray();
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows);
@@ -73,7 +74,8 @@ void menu()
         printf("9. Ordenar una lista mediante por inserci%cn directa\n", o); // 4.5
         printf("10. Cereales\n", i, e);                                      // 4.10
         printf("11. Ordenar pa%cses alfab%cticamente\n", i, e);              // 4.11
-        printf("12. Matriz sim%ctrica\n", e);              // 4.11
+        printf("12. Matriz sim%ctrica\n", e);                                // 4.12
+        printf("13. Invertir matriz\n");                                     // 4.13
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -116,6 +118,9 @@ void menu()
             break;
         case 12:
             symmetricalMatrix();
+            break;
+        case 13:
+            reverseMatrix();
             break;
         default:
             opc = -1;
@@ -1009,26 +1014,27 @@ void cereals()
         "septiembre",
         "octubre",
         "noviembre",
-        "diciembre"
-    };
+        "diciembre"};
     // Ambos declarados en float para evitar casting
     float monthsCropTons[12];
-    float avg = 0.0f; 
+    float avg = 0.0f;
     int aboveAvg = 0;
     int belowAvg = 0;
     int bestMonth = 0;
-    for (int i = 0; i < 12; i++){
+    for (int i = 0; i < 12; i++)
+    {
         printf("Ingresa las toneladas cosechadas en %s\n", months[i]);
-        scanf("%f", &monthsCropTons[i]); 
+        scanf("%f", &monthsCropTons[i]);
         avg += monthsCropTons[i];
     }
     avg /= 12.0;
-    for(int i = 0; i < 12; i++){
-        if(monthsCropTons[i] > avg)
+    for (int i = 0; i < 12; i++)
+    {
+        if (monthsCropTons[i] > avg)
             aboveAvg++;
         else if (monthsCropTons[i] < avg)
             belowAvg++;
-        if(monthsCropTons[bestMonth] < monthsCropTons[i])
+        if (monthsCropTons[bestMonth] < monthsCropTons[i])
             bestMonth = i;
     }
 
@@ -1038,40 +1044,49 @@ void cereals()
     printf("Meses con cosecha menor al promedio: %d\n", belowAvg);
     printf("Mejor mes: %s\n", months[bestMonth]);
     printf("======================================\x1b[0m\n");
-
 }
 
-void symmetricalMatrix(){
+void symmetricalMatrix()
+{
     // Es una matriz cuadrada;
     int n;
     bool isSymmetric = true;
     printf("Ingrese el tama%co de la matriz cuadrada: ", ene);
     scanf("%d", &n);
     int matrix[n][n];
-    for(int i = 0; i < n; i++){
-        for (int j = 0; j < n; j++){
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
             printf("Ingrese el valor de la casilla [%d, %d] : ", i, j);
             scanf("%d", &matrix[i][j]);
         }
     }
-    
+
     printf("Matriz resultante: \n");
 
-    for(int i = 0; i < n; i++){
-        for (int j = 0; j < n; j++){
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
             printf("%d", matrix[i][j]);
             printf("\t");
         }
         printf("\n");
     }
 
-    for(int i = 0; i < n; i++){
-        for (int j = 0; j < n; j++){
-            if(matrix[i][j] != matrix[j][i])
+    for (int i = 0; i < n; i++)
+    {
+        for (int j = 0; j < n; j++)
+        {
+            if (matrix[i][j] != matrix[j][i])
+            {
                 isSymmetric = false;
+                break;
+            }
         }
     }
-    if(isSymmetric)
+    if (isSymmetric)
         printf("Es sim%ctrica\n", e);
     else
         printf("No es sim%ctrica\n", e);
@@ -1086,6 +1101,58 @@ void printOrderedArray()
             printf("\n");
     }
     printf("\n");
+}
+
+void reverseMatrix()
+{
+    srand(time(NULL));
+    int length;
+    int height;
+    printf("Ingrese el largo de la matriz: ");
+    scanf("%d", &length);
+    printf("Ingrese el alto de la matriz: ");
+    scanf("%d", &height);
+    int matrix[height][length];
+    int temp;
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < length; j++)
+        {
+            matrix[i][j] = rand() % 100 + 1; // Numeros entre 1 y 100
+        }
+    }
+    printf("Matriz resultante: \x1b[0;38;2;145;71;255;49m\n");
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < length; j++)
+        {
+            printf("%d\t", matrix[i][j]);
+        }
+        printf("\n");
+    }
+
+    printf("\x1b[0m");
+
+    for (int i = 0; i < height / 2; i++)
+    {
+        for(int j = 0; j < length; j++){
+            temp = matrix[i][j];
+            matrix[i][j] = matrix[height - (i + 1)][j];
+            matrix[height - (i + 1)][j] = temp;
+        }
+    }
+
+    printf("Matriz invertida: \x1b[0;38;5;170;49m\n"); 
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < length; j++)
+        {
+            printf("%d\t", matrix[i][j]);
+        }
+        printf("\n");
+    }
+    printf("\x1b[0m");
+
 }
 
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows)
