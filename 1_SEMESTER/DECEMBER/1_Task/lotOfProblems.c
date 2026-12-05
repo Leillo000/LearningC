@@ -2,8 +2,11 @@
 #include <stdlib.h>
 #include <time.h>
 #include <stdbool.h>
+#include <string.h>
 #include <math.h>
+#include <conio.h>
 
+#define CHAR_COUNTRIES 30
 void menu();
 
 void wageEmployees1();
@@ -18,9 +21,11 @@ void sortingAShuffle();
 void countries();
 void printOrderedArray();
 void printArray();
+void printListCountries(char countries[][CHAR_COUNTRIES], int rows);
+
 const unsigned char percentage = 37;
 const unsigned char a = 160;
-const unsigned char e = 161;
+const unsigned char e = 130;
 const unsigned char o = 162;
 const unsigned char i = 161;
 const unsigned char u = 163;
@@ -55,17 +60,16 @@ void menu()
         printf("======================================\n");
         printf("|        SELECCIONE UNA OPCI%cN       |\n", oUpper);
         printf("======================================\x1b[0m\n");
-        printf("\x1b[0;38;2;145;71;255;49m1. Sueldo mayor al promedio 1\n");  // 4.1
-        printf("2. Sueldo mayor al promedio 2\n");                            // 4.2
-        printf("3. Sueldo mayor al promedio 3\n");                            // 4.5
-        printf("4. Insertar elemento de array desordenado\n");                // 4.3
-        printf("5. Borrar elemento de array desordenado\n");                  // 4.4
-        printf("6. Editar un elemento del array desordenado\n");              // 4.5
-        printf("7. Insertar un elemento en un array ordenado\n");             // 4.6
-        printf("8. Imprimir primeros 30 n%cmeros primos\n", u);               // 4.4
-        printf("9. Ordenar una lista mediante por inserci%cn directa\n", o);  // 4.5
-        printf("10. Ordenar una lista mediante por inserci%cn directa\n", o); // 4.10
-        printf("11. Ordenar pa%cses alfab%cticamente\n", i, e);               // 4.10
+        printf("\x1b[0;38;2;145;71;255;49m1. Sueldo mayor al promedio 1\n"); // 4.1
+        printf("2. Sueldo mayor al promedio 2\n");                           // 4.2
+        printf("3. Sueldo mayor al promedio 3\n");                           // 4.5
+        printf("4. Insertar elemento de array desordenado\n");               // 4.3
+        printf("5. Borrar elemento de array desordenado\n");                 // 4.4
+        printf("6. Editar un elemento del array desordenado\n");             // 4.5
+        printf("7. Insertar un elemento en un array ordenado\n");            // 4.6
+        printf("8. Imprimir primeros 30 n%cmeros primos\n", u);              // 4.4
+        printf("9. Ordenar una lista mediante por inserci%cn directa\n", o); // 4.5
+        printf("10. Ordenar pa%cses alfab%cticamente\n", i, e);              // 4.10
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -810,6 +814,16 @@ void printArray()
     printf("\n");
 }
 
+/**
+ * @brief
+ *
+ * Funciones de entrada
+ * fgets(destino, largo de la cadena, stdin (entrada estándar de C));
+ * sizeof(cadena) porque un char pesa exactamente un byte
+ *
+ * strcspn(array, elemento a encontrar) devuelve el indíce donde se encuentra el primer elemento a buscar
+ */
+
 void countries()
 {
     int numberOfCountries[3];
@@ -818,57 +832,150 @@ void countries()
         sudamerica,
         centroamerica,
         norteamerica
-    } america;
+    } americaRegions;
 
-    printf("Ingresa el n%cmero de pa%cses de Sudam%crica\n", e);
+    printf("Ingresa el n%cmero de pa%cses de Sudam%crica\n", u, i, e);
     scanf("%d", &numberOfCountries[sudamerica]);
-    printf("Ingresa el n%cmero de pa%cses de Centroam%crica\n", e);
+    printf("Ingresa el n%cmero de pa%cses de Centroam%crica\n", u, i, e);
     scanf("%d", &numberOfCountries[centroamerica]);
-    printf("Ingresa el n%cmero de pa%cses de Norteam%crica\n", e);
+    printf("Ingresa el n%cmero de pa%cses de Norteam%crica\n", u, i, e);
     scanf("%d", &numberOfCountries[norteamerica]);
-
-    char sudamericaArray[30][numberOfCountries[sudamerica]];
-    char centroAmericaArray[30][numberOfCountries[centroamerica]];
-    char norteAmericaArray[30][numberOfCountries[norteamerica]];
-
+    char sudamericaArray[numberOfCountries[sudamerica]][CHAR_COUNTRIES];
+    char centroAmericaArray[numberOfCountries[centroamerica]][CHAR_COUNTRIES];
+    char norteAmericaArray[numberOfCountries[norteamerica]][CHAR_COUNTRIES];
+    char c;
+    while ((c = getchar()) != '\n') // Limpiar el buffer
+        printf("GO\n");             // ?? <-- Si quito esta linea el codigo se salta las demas instrucciones,
+    char temp[30];
+    for (int count = 0; count < 3; count++)
+    {
+        printf("\x1b[0;38;2;61;177;53;49m======================================\n");
+        switch (count)
+        {
+        case 0:
+            printf("Ingrese los nombres de los pa%cses de Sudam%crica\n", i, e);
+            break;
+        case 1:
+            printf("Ingrese los nombres de los pa%cses de Centroam%crica\n", i, e);
+            break;
+        case 2:
+            printf("Ingrese los nombres de los pa%cses de Norteam%crica\n", i, e);
+            break;
+        default:
+            break;
+        }
+        printf("======================================\x1b[0m\n");
+        switch (count)
+        {
+        case 0:
+            for (int k = 0; k < numberOfCountries[sudamerica]; k++)
+            {
+                printf("Ingrese el nombre del pa%cs no. %d: ", i, k + 1);
+                fgets(sudamericaArray[k], sizeof(sudamericaArray[k]), stdin);
+                sudamericaArray[k][strcspn(sudamericaArray[k], "\n")] = '\0'; // Reemplaza el enter con un null
+            }
+            // Ordenar el array alfabéticamente
+            for (int l = 0; l < numberOfCountries[sudamerica]; l++)
+            {
+                for (int m = l + 1; m < numberOfCountries[sudamerica]; m++)
+                {
+                    if (strcmp(sudamericaArray[l], sudamericaArray[m]) > 0)
+                    {
+                        strcpy(temp, sudamericaArray[l]);
+                        strcpy(sudamericaArray[l], sudamericaArray[m]);
+                        strcpy(sudamericaArray[m], temp);
+                    }
+                }
+            }
+            printListCountries(sudamericaArray, numberOfCountries[sudamerica]);
+            break;
+        case 1:
+            for (int k = 0; k < numberOfCountries[centroamerica]; k++)
+            {
+                printf("Ingrese el nombre del pa%cs no. %d: ", i, k + 1);
+                fgets(centroAmericaArray[k], sizeof(centroAmericaArray[k]), stdin);
+                centroAmericaArray[k][strcspn(centroAmericaArray[k], "\n")] = '\0'; // Reemplaza el enter con un null
+            }
+            // Ordenar el array alfabéticamente
+            for (int l = 0; l < numberOfCountries[centroamerica]; l++)
+            {
+                for (int m = l + 1; m < numberOfCountries[centroamerica]; m++)
+                {
+                    if (strcmp(centroAmericaArray[l], centroAmericaArray[m]) > 0)
+                    {
+                        strcpy(temp, centroAmericaArray[l]);
+                        strcpy(centroAmericaArray[l], centroAmericaArray[m]);
+                        strcpy(centroAmericaArray[m], temp);
+                    }
+                }
+            }
+            printListCountries(centroAmericaArray, numberOfCountries[centroamerica]);
+            break;
+        case 2:
+            for (int k = 0; k < numberOfCountries[norteamerica]; k++)
+            {
+                printf("Ingrese el nombre del pa%cs no. %d: ", i, k + 1);
+                fgets(norteAmericaArray[k], sizeof(norteAmericaArray[k]), stdin);
+                norteAmericaArray[k][strcspn(norteAmericaArray[k], "\n")] = '\0'; // Reemplaza el enter con un null
+            }
+            // Ordenar el array alfabéticamente
+            for (int l = 0; l < numberOfCountries[norteamerica]; l++)
+            {
+                for (int m = l + 1; m < numberOfCountries[norteamerica]; m++)
+                {
+                    if (strcmp(norteAmericaArray[l], norteAmericaArray[m]) > 0)
+                    {
+                        strcpy(temp, norteAmericaArray[l]);
+                        strcpy(norteAmericaArray[l], norteAmericaArray[m]);
+                        strcpy(norteAmericaArray[m], temp);
+                    }
+                }
+            }
+            printListCountries(norteAmericaArray, numberOfCountries[norteamerica]);
+            break;
+        default:
+            break;
+        }
+    }
+    int totalCountries = numberOfCountries[norteamerica] + numberOfCountries[centroamerica] + numberOfCountries[sudamerica];
+    char america[totalCountries][CHAR_COUNTRIES];
+    int position = 0;
     for (int i = 0; i < 3; i++)
     {
         for (int j = 0; j < numberOfCountries[i]; j++)
         {
-            printf("\x1b[0;38;2;61;177;53;49m======================================\n");
             switch (i)
             {
             case 0:
-                printf("Ingrese los nombres de los pa%cses de Sudam%crica\n", i, e);
+                strcpy(america[position], sudamericaArray[j]);
                 break;
             case 1:
-                printf("Ingrese los nombres de los pa%cses de Centroam%crica\n", i, e);
+                strcpy(america[position], centroAmericaArray[j]);
                 break;
             case 2:
-                printf("Ingrese los nombres de los pa%cses de Norteam%crica\n", i, e);
+                strcpy(america[position], norteAmericaArray[j]);
                 break;
             default:
                 break;
             }
-            printf("======================================\x1b[0m\n");
+            position++;
+        }
+    }
 
-            printf("Ingrese el nombre del pa%cs no. %d: ", j + 1);
-            switch (i)
+    // Ordenar el array alfabéticamente
+    for (int l = 0; l < totalCountries; l++)
+    {
+        for (int m = l + 1; m < totalCountries; m++)
+        {
+            if (strcmp(america[l], america[m]) > 0)
             {
-            case 0:
-
-                break;
-            case 1:
-
-                break;
-            case 2:
-
-                break;
-            default:
-                break;
+                strcpy(temp, america[l]);
+                strcpy(america[l], america[m]);
+                strcpy(america[m], temp);
             }
         }
     }
+    printListCountries(america, totalCountries);
 }
 
 void printOrderedArray()
@@ -880,4 +987,15 @@ void printOrderedArray()
             printf("\n");
     }
     printf("\n");
+}
+
+void printListCountries(char countries[][CHAR_COUNTRIES], int rows)
+{
+    printf("\x1b[0;38;5;170;49mOrdenados alfab%cticamente \n", e);
+    for (int i = 0; i < rows; i++)
+    {
+        printf("-");
+        puts(countries[i]); // Imprimir un string completo
+    }
+    printf("\x1b[0m");
 }
