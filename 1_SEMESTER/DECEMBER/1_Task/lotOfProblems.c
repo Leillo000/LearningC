@@ -19,6 +19,7 @@ void orderedArrayInsert();
 void printFirst30Primes();
 void sortingAShuffle();
 void countries();
+void cereals();
 void printOrderedArray();
 void printArray();
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows);
@@ -69,7 +70,8 @@ void menu()
         printf("7. Insertar un elemento en un array ordenado\n");            // 4.6
         printf("8. Imprimir primeros 30 n%cmeros primos\n", u);              // 4.4
         printf("9. Ordenar una lista mediante por inserci%cn directa\n", o); // 4.5
-        printf("10. Ordenar pa%cses alfab%cticamente\n", i, e);              // 4.10
+        printf("10. Cereales\n", i, e);                                      // 4.10
+        printf("11. Ordenar pa%cses alfab%cticamente\n", i, e);              // 4.11
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -105,6 +107,9 @@ void menu()
             sortingAShuffle();
             break;
         case 10:
+            cereals();
+            break;
+        case 11:
             countries();
             break;
         default:
@@ -976,6 +981,59 @@ void countries()
         }
     }
     printListCountries(america, totalCountries);
+}
+
+void cereals()
+{
+
+    /*
+    a) EI promedio anual de toneladas cosechadas.
+    b) ¿Cuántos meses tuvieron una cosecha superior al promedio anual?
+    c) ¿Cuántos meses tuvieron una cosecha inferior al promedio anual?
+    d) ¿Cuál fue el mes en el que se produjeron mayor número de toneladas?
+    */
+    char months[][15] = {
+        "enero",
+        "febrero",
+        "marzo",
+        "abril",
+        "mayo",
+        "junio",
+        "julio",
+        "agosto",
+        "septiembre",
+        "octubre",
+        "noviembre",
+        "diciembre"
+    };
+    // Ambos declarados en float para evitar casting
+    float monthsCropTons[12];
+    float avg = 0.0f; 
+    int aboveAvg = 0;
+    int belowAvg = 0;
+    int bestMonth = 0;
+    for (int i = 0; i < 12; i++){
+        printf("Ingresa las toneladas cosechadas en %s\n", months[i]);
+        scanf("%f", &monthsCropTons[i]); 
+        avg += monthsCropTons[i];
+    }
+    avg /= 12.0;
+    for(int i = 0; i < 12; i++){
+        if(monthsCropTons[i] > avg)
+            aboveAvg++;
+        else if (monthsCropTons[i] < avg)
+            belowAvg++;
+        if(monthsCropTons[bestMonth] < monthsCropTons[i])
+            bestMonth = i;
+    }
+
+    printf("\x1b[0;38;5;170;49m======================================\n");
+    printf("Promedio: %f\n", avg);
+    printf("Meses con cosecha mayor al promedio: %d\n", aboveAvg);
+    printf("Meses con cosecha menor al promedio: %d\n", belowAvg);
+    printf("Mejor mes: %s\n", months[bestMonth]);
+    printf("======================================\x1b[0m\n");
+
 }
 
 void printOrderedArray()
