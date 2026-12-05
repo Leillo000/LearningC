@@ -22,9 +22,25 @@ void countries();
 void cereals();
 void symmetricalMatrix();
 void reverseMatrix();
+void productionPerDepartment();
+
 void printOrderedArray();
 void printArray();
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows);
+
+const char months[][15] = {
+    "enero",
+    "febrero",
+    "marzo",
+    "abril",
+    "mayo",
+    "junio",
+    "julio",
+    "agosto",
+    "septiembre",
+    "octubre",
+    "noviembre",
+    "diciembre"};
 
 const unsigned char percentage = 37;
 const unsigned char a = 160;
@@ -76,6 +92,7 @@ void menu()
         printf("11. Ordenar pa%cses alfab%cticamente\n", i, e);              // 4.11
         printf("12. Matriz sim%ctrica\n", e);                                // 4.12
         printf("13. Invertir matriz\n");                                     // 4.13
+        printf("14. Dulces, bebidas y conservas\n");                         // 4.14
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -121,6 +138,9 @@ void menu()
             break;
         case 13:
             reverseMatrix();
+            break;
+        case 14:
+            productionPerDepartment();
             break;
         default:
             opc = -1;
@@ -860,7 +880,7 @@ void countries()
     char norteAmericaArray[numberOfCountries[norteamerica]][CHAR_COUNTRIES];
     char c;
     while ((c = getchar()) != '\n') // Limpiar el buffer
-        printf("GO\n");             // ?? <-- Si quito esta linea el codigo se salta las demas instrucciones,
+        printf("GO\n");
     char temp[30];
     for (int count = 0; count < 3; count++)
     {
@@ -1002,19 +1022,7 @@ void cereals()
     c) ¿Cuántos meses tuvieron una cosecha inferior al promedio anual?
     d) ¿Cuál fue el mes en el que se produjeron mayor número de toneladas?
     */
-    char months[][15] = {
-        "enero",
-        "febrero",
-        "marzo",
-        "abril",
-        "mayo",
-        "junio",
-        "julio",
-        "agosto",
-        "septiembre",
-        "octubre",
-        "noviembre",
-        "diciembre"};
+
     // Ambos declarados en float para evitar casting
     float monthsCropTons[12];
     float avg = 0.0f;
@@ -1135,14 +1143,15 @@ void reverseMatrix()
 
     for (int i = 0; i < height / 2; i++)
     {
-        for(int j = 0; j < length; j++){
+        for (int j = 0; j < length; j++)
+        {
             temp = matrix[i][j];
             matrix[i][j] = matrix[height - (i + 1)][j];
             matrix[height - (i + 1)][j] = temp;
         }
     }
 
-    printf("Matriz invertida: \x1b[0;38;5;170;49m\n"); 
+    printf("Matriz invertida: \x1b[0;38;5;170;49m\n");
     for (int i = 0; i < height; i++)
     {
         for (int j = 0; j < length; j++)
@@ -1152,7 +1161,88 @@ void reverseMatrix()
         printf("\n");
     }
     printf("\x1b[0m");
+}
 
+void productionPerDepartment()
+{
+    typedef enum
+    {
+        candies,
+        drinks,
+        preserves
+    } departmentsEnum;
+
+    float production[3][12];
+    float avgDrinks = 0.0f;
+    int mostExpensiveMonthCandies = 0;
+    int mostExpensiveMonthDrinks = 0;
+    int chepeastMonthDrinks = 0;
+    for (int i = 0; i < 3; i++)
+    {
+        printf("\x1b[0;38;2;61;177;53;49m======================================\n");
+        switch (i)
+        {
+        case 0:
+            printf("Producci%cn del departamento de dulces\n");
+            break;
+        case 1:
+            printf("Producci%cn del departamento de bebidas\n");
+            break;
+        case 2:
+            printf("Producci%cn del departamento de conservas\n");
+            break;
+        default:
+            break;
+        }
+        printf("======================================\x1b[0m\n");
+        for (int j = 0; j < 12; j++)
+        {
+            printf("Ingresa la producci%cn del mes de %s: ", o, months[j]);
+            scanf("%f", &production[i][j]);
+            if (i == drinks)
+            {
+                avgDrinks += production[i][j];
+                if (production[drinks][j] > production[drinks][mostExpensiveMonthDrinks])
+                    mostExpensiveMonthDrinks = j;
+
+                if (production[drinks][j] < production[drinks][chepeastMonthDrinks])
+                    chepeastMonthDrinks = j;
+            }
+            if (i == candies)
+                if (production[candies][j] > production[candies][mostExpensiveMonthCandies])
+                    mostExpensiveMonthCandies = j;
+        }
+    }
+
+    avgDrinks /= 12;
+
+    int chepeastDecember = preserves;
+
+    char departmentsStrings[][15] = {
+        "bebidas",
+        "dulces",
+        "conservas"};
+
+    if (production[drinks][11] < production[candies][11] && production[drinks][12] < production[preserves][11])
+        chepeastDecember = drinks;
+    else if (production[candies][11] < production[preserves][11])
+        chepeastDecember = candies;
+
+    /*
+    a) ¿En qué mes se registró el mayor costo de producción de dulces?
+    b) Promedio anual de los costos de producción de bebidas.
+    c) ¿En qué mes se registró el mayor costo de producción en bebidas, y en qué
+    mes el menor costo?
+    d) ¿Cuál fue el rubro que tuvo el menor costo de producción en diciembre?
+    */
+
+    printf("\x1b[0;38;5;170;49m======================================\n", e);
+    printf("Mes de mayor costo de producci%cn en dulces: %s\n", o, months[mostExpensiveMonthCandies]);
+    printf("Promedio de costos de producci%cn en bebidas: $%.2f\n", o, avgDrinks);
+    printf("Mes de mayor costo de producci%cn en bebidas: %s\n", o, months[mostExpensiveMonthDrinks]);
+    printf("Mes de menor costo de producci%cn en bebidas: %s\n", o, months[chepeastMonthDrinks]);
+    printf("Departamento con menor costo en diciembre: %s\n", departmentsStrings[chepeastDecember]);
+    printf("\x1b======================================\x1b[0m\n");
 }
 
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows)
