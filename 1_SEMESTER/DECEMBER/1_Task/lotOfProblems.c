@@ -23,6 +23,7 @@ void cereals();
 void symmetricalMatrix();
 void reverseMatrix();
 void productionPerDepartment();
+void automotiveCompany();
 
 void printOrderedArray();
 void printArray();
@@ -93,6 +94,7 @@ void menu()
         printf("12. Matriz sim%ctrica\n", e);                                // 4.12
         printf("13. Invertir matriz\n");                                     // 4.13
         printf("14. Dulces, bebidas y conservas\n");                         // 4.14
+        printf("15. Empresa automotriz\n");                                  // 4.14
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -141,6 +143,9 @@ void menu()
             break;
         case 14:
             productionPerDepartment();
+            break;
+        case 15:
+            automotiveCompany();
             break;
         default:
             opc = -1;
@@ -1243,6 +1248,66 @@ void productionPerDepartment()
     printf("Mes de menor costo de producci%cn en bebidas: %s\n", o, months[chepeastMonthDrinks]);
     printf("Departamento con menor costo en diciembre: %s\n", departmentsStrings[chepeastDecember]);
     printf("\x1b======================================\x1b[0m\n");
+}
+
+void automotiveCompany()
+{
+    int years, numberCompanies;
+    printf("Ingresa el n%cmero de a%cos a monitorear: ", u, ene);
+    scanf("%d", &years);
+    printf("Ingresa el n%cmero de empresas a monitorear: ", u);
+    scanf("%d", &numberCompanies);
+    float totalAmount[years][numberCompanies];
+    /*
+    La información que necesitan los directores de la empresa para tomar deci-
+siones es la siguiente:
+a) Sucursal que más ha vendido en los M años.
+b) Promedio de ventas por año.
+c) Año con mayor promedio de ventas
+    */
+    float companiesAmount[numberCompanies];
+    float totalOfCompanies = 0;
+    for (int i = 0; i < years; i++)
+    {
+        printf("\x1b[0;38;2;61;177;53;49m======================================\n");
+        printf("                A%co %d\n", ene, i + 1);
+        printf("======================================\x1b[0m\n");
+
+        for (int j = 0; j < numberCompanies; j++)
+        {
+            printf("Ingrese el monto de la compa%c%ca %d: ", ene, 161, j + 1);
+            scanf("%f", &totalAmount[i][j]);
+            companiesAmount[j]+= totalAmount[i][j];
+            totalOfCompanies += totalAmount[i][j];
+        }
+    }
+
+    int bestCompanie = 0;
+    for(int i = 0; i < numberCompanies; i++){
+        if(companiesAmount[bestCompanie] < companiesAmount[i])
+            bestCompanie = i;
+    }
+    
+    for(int i = 0; i < numberCompanies; i++)
+        companiesAmount[i] /= years;
+    
+    int bestAvgCompanie = 0;
+        for(int i = 0; i < numberCompanies; i++){
+        if(companiesAmount[bestAvgCompanie] < companiesAmount[i])
+            bestAvgCompanie = i;
+    }
+
+    totalOfCompanies /= (float) years;
+
+    printf("\x1b[0;38;5;170;49m\n");
+    printf("======================================\n");
+    printf("Surcursal que m%cs ha vendido en %d a%cos: compa%c%ca %d\n", a, years, ene, ene, i, bestCompanie + 1);
+    printf("Promedio de todas las compa%c%cas: %.2f\n", ene, i, totalOfCompanies);\
+    printf("Surcursal con el mejor promedio: compa%c%ca %d\n",ene, i, bestAvgCompanie + 1);
+    printf("======================================\n");
+    printf("\x1b[0m\n");
+
+
 }
 
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows)
