@@ -25,6 +25,7 @@ void reverseMatrix();
 void productionPerDepartment();
 void automotiveCompany();
 void anArrayAndAMatrix();
+void matrixTransfer();
 
 void printOrderedArray();
 void printArray();
@@ -97,6 +98,7 @@ void menu()
         printf("14. Dulces, bebidas y conservas\n");                         // 4.14
         printf("15. Empresa automotriz\n");                                  // 4.15
         printf("16. Un arreglo y una matriz\n");                             // 4.16
+        printf("17. Traspase de una matriz\n");                              // 4.17
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -151,6 +153,9 @@ void menu()
             break;
         case 16:
             anArrayAndAMatrix();
+            break;
+        case 17:
+            matrixTransfer();
             break;
         default:
             opc = -1;
@@ -1368,6 +1373,59 @@ void anArrayAndAMatrix()
         printf("%d\t", arrayOperations[i]);
     }
     printf("\x1b[0m\n");
+}
+
+void matrixTransfer(){
+    int length, height;
+    printf("Ingresa el alto de la matriz: ");
+    scanf("%d", &height);
+    printf("Ingresa el largo de la matriz: ");
+    scanf("%d", &length);
+    int matrixOld[height][length];
+    int matrixNew[length][height];
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < length; j++)
+        {
+            printf("Ingrese el valor de la casilla [%d, %d] : ", i, j);
+            scanf("%d", &matrixOld[i][j]);
+        }
+    }
+
+    printf("Matriz anterior: \x1b[0;38;2;145;71;255;49m\n");
+
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < length; j++)
+        {
+            printf("%d", matrixOld[i][j]);
+            printf("\t");
+        }
+        printf("\n");
+    }
+    printf("\x1b[0m");
+
+
+    for (int i = 0; i < length; i++)
+    {
+        for (int j = 0; j < height; j++)
+        {
+            matrixNew[i][j] = matrixOld[j][i];
+        }
+    }
+
+    printf("Matriz resultante: \x1b[0;38;5;170;49m\n");
+
+    for (int i = 0; i < length; i++)
+    {
+        for (int j = 0; j < height; j++)
+        {
+            printf("%d", matrixNew[i][j]);
+            printf("\t");
+        }
+        printf("\n");
+    }
+    printf("\x1b[0m");
 }
 
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows)
