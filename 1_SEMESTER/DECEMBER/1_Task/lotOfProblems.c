@@ -24,6 +24,7 @@ void symmetricalMatrix();
 void reverseMatrix();
 void productionPerDepartment();
 void automotiveCompany();
+void anArrayAndAMatrix();
 
 void printOrderedArray();
 void printArray();
@@ -94,7 +95,8 @@ void menu()
         printf("12. Matriz sim%ctrica\n", e);                                // 4.12
         printf("13. Invertir matriz\n");                                     // 4.13
         printf("14. Dulces, bebidas y conservas\n");                         // 4.14
-        printf("15. Empresa automotriz\n");                                  // 4.14
+        printf("15. Empresa automotriz\n");                                  // 4.15
+        printf("16. Un arreglo y una matriz\n");                             // 4.16
         printf("\x1b[0m\x1b[0;38;2;61;177;53;49m======================================\n");
         printf("|  PRESIONE OTRO N%cMERO PARA SALIR   |\n", uUpper);
         printf("======================================\x1b[0m\n");
@@ -146,6 +148,9 @@ void menu()
             break;
         case 15:
             automotiveCompany();
+            break;
+        case 16:
+            anArrayAndAMatrix();
             break;
         default:
             opc = -1;
@@ -1277,37 +1282,92 @@ c) Año con mayor promedio de ventas
         {
             printf("Ingrese el monto de la compa%c%ca %d: ", ene, 161, j + 1);
             scanf("%f", &totalAmount[i][j]);
-            companiesAmount[j]+= totalAmount[i][j];
+            companiesAmount[j] += totalAmount[i][j];
             totalOfCompanies += totalAmount[i][j];
         }
     }
 
     int bestCompanie = 0;
-    for(int i = 0; i < numberCompanies; i++){
-        if(companiesAmount[bestCompanie] < companiesAmount[i])
+    for (int i = 0; i < numberCompanies; i++)
+    {
+        if (companiesAmount[bestCompanie] < companiesAmount[i])
             bestCompanie = i;
     }
-    
-    for(int i = 0; i < numberCompanies; i++)
+
+    for (int i = 0; i < numberCompanies; i++)
         companiesAmount[i] /= years;
-    
+
     int bestAvgCompanie = 0;
-        for(int i = 0; i < numberCompanies; i++){
-        if(companiesAmount[bestAvgCompanie] < companiesAmount[i])
+    for (int i = 0; i < numberCompanies; i++)
+    {
+        if (companiesAmount[bestAvgCompanie] < companiesAmount[i])
             bestAvgCompanie = i;
     }
 
-    totalOfCompanies /= (float) years;
+    totalOfCompanies /= (float)years;
 
     printf("\x1b[0;38;5;170;49m\n");
     printf("======================================\n");
     printf("Surcursal que m%cs ha vendido en %d a%cos: compa%c%ca %d\n", a, years, ene, ene, i, bestCompanie + 1);
-    printf("Promedio de todas las compa%c%cas: %.2f\n", ene, i, totalOfCompanies);\
-    printf("Surcursal con el mejor promedio: compa%c%ca %d\n",ene, i, bestAvgCompanie + 1);
+    printf("Promedio de todas las compa%c%cas: %.2f\n", ene, i, totalOfCompanies);
+    printf("Surcursal con el mejor promedio: compa%c%ca %d\n", ene, i, bestAvgCompanie + 1);
     printf("======================================\n");
     printf("\x1b[0m\n");
+}
 
+void anArrayAndAMatrix()
+{
+    int n, length, height;
+    printf("Ingrese el largo de la matriz: ");
+    scanf("%d", &length);
+    printf("Ingrese el alto de la matriz: ");
+    scanf("%d", &height);
+    int matrix[height][length];
+    int arrayOperations[length];
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < length; j++)
+        {
+            printf("Ingrese el valor de la casilla [%d, %d] : ", i, j);
+            scanf("%d", &matrix[i][j]);
+        }
+    }
 
+    for (int i = 0; i < length; i++)
+        arrayOperations[i] = 0;
+    
+    for (int i = 0; i < height; i++)
+    {
+            if ((i + 1) % 2 == 1)
+            {
+                for (int k = i; k < length; k++)
+                    arrayOperations[i] += matrix[i][k];
+            }
+            else if ((i + 1) % 2 == 0)
+            {
+                for (int k = 0; k < length; k++)
+                    arrayOperations[i] += matrix[i][k] * matrix[i - 1][k];
+            }
+    }
+    printf("Matriz resultante: \x1b[0;38;2;145;71;255;49m\n");
+
+    for (int i = 0; i < height; i++)
+    {
+        for (int j = 0; j < length; j++)
+        {
+            printf("%d", matrix[i][j]);
+            printf("\t");
+        }
+        printf("\n");
+    }
+    printf("\x1b[0m");
+
+    printf("Array resultante \x1b[0;38;5;170;49m\n");
+    for (int i = 0; i < length; i++)
+    {
+        printf("%d\t", arrayOperations[i]);
+    }
+    printf("\x1b[0m\n");
 }
 
 void printListCountries(char countries[][CHAR_COUNTRIES], int rows)
